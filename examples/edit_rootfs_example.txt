@@ -1,0 +1,23 @@
+# imag-apfs script example (run: imag-apfs rootfs12_work.bin script edit_rootfs_example.txt [--no-commit])
+#
+# One line = one command. '#' comments and blank lines are ignored.
+# The whole script is committed in ONE transaction; any error rolls back.
+
+# --- 1. simple test file (appears in the booted system at /imagxhci_test/hello.txt) ---
+mkdir /imagxhci_test
+write /imagxhci_test/hello.txt hello from imag-apfs
+
+# --- 2. copy a host file into the image (mode defaults to 0644) ---
+# put D:/work/payload.bin /imagxhci_test/payload.bin
+# put D:/work/payload.bin /imagxhci_test/payload_exec.bin --mode 0755
+
+# --- 3. activation tickets (optional; Data-volume paths) ---
+#     Put the ones extracted from your own activated device (same ECID only).
+# put D:/tickets/activation_record.plist /private/var/mobile/Library/mad/activation_records/activation_record.plist --mode 0644
+# put D:/tickets/IC-Info.sisv /private/var/mobile/Library/FairPlay/iTunes_Control/iTunes/IC-Info.sisv --mode 0644
+# put D:/tickets/com.apple.commcenter.device_specific_nobackup.plist /private/var/wireless/Library/Preferences/com.apple.commcenter.device_specific_nobackup.plist --mode 0600
+
+# --- 4. other operations ---
+# rm  /imagxhci_test/old.txt
+# mv  /imagxhci_test/a.bin /imagxhci_test/b.bin
+# cat /imagxhci_test/hello.txt D:/work/out.txt
